@@ -3,7 +3,7 @@ title: "ENTSOG: European Gas Network"
 description: >
   The daily flows and capacities at the points of the European gas network, and the points that connect it, from the
   Transparency Platform of ENTSOG.
-version: 0.0.1
+version: 0.0.2
 logo:
   light_theme: logo/light.svg
   dark_theme: logo/dark.svg
