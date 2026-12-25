@@ -1,0 +1,58 @@
+name: entsog
+title: "ENTSOG: European Gas Network"
+description: >
+  The daily flows and capacities at the points of the European gas network, and the points that connect it, from the
+  Transparency Platform of ENTSOG.
+version: 0.0.1
+logo:
+  light_theme: logo/light.svg
+  dark_theme: logo/dark.svg
+  monochrome: logo/monochrome.svg
+
+functions:
+  - name: entsog_operational_data
+    kind: table
+    description: "ENTSOG gas flows and capacities by point."
+    parameters:
+      - name: start_date
+        type: varchar
+      - name: end_date
+        type: varchar
+      - name: indicator
+        type: varchar
+        optional: true
+      - name: period_type
+        type: varchar
+        optional: true
+      - name: operator
+        type: varchar
+        optional: true
+      - name: point
+        type: varchar
+        optional: true
+      - name: direction
+        type: varchar
+        optional: true
+
+  - name: entsog_interconnections
+    kind: table
+    description: "ENTSOG gas network interconnections."
+    parameters: []
+
+examples:
+  - title: "ENTSOG gas flows and capacities by point"
+    description: The first 10 rows.
+    function: entsog_operational_data
+    statements:
+      - |
+        SELECT *
+        FROM entsog_operational_data('2026-12-01', '2026-12-01')
+        LIMIT 10
+  - title: "ENTSOG gas network interconnections"
+    description: The first 10 rows.
+    function: entsog_interconnections
+    statements:
+      - |
+        SELECT *
+        FROM entsog_interconnections()
+        LIMIT 10
