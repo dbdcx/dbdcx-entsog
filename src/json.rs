@@ -53,7 +53,7 @@ async fn read<S: Source>(call: &Buffer, worker: &mut Worker) -> Result<Vec<u8>, 
     for part in records.chunks(OUTPUT_ROWS) {
         let part = part.iter().map(|record| serde_json::from_str(record.get()));
         let part: Vec<Value> = part.collect::<Result<_, _>>().map_err(|e| Error::new(e.to_string()))?;
-        worker.emit_rows(&value::rows(&part, S::COLUMNS)?).await?;
+        worker.yield_rows(&value::rows(&part, S::COLUMNS)?).await?;
         worker.progress(part.len() as u64);
     }
     Ok(Vec::new())
