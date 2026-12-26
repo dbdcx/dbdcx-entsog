@@ -16,23 +16,32 @@ functions:
     parameters:
       - name: start_date
         type: date
+        description: The first gas day, e.g. 2026-12-01.
       - name: end_date
         type: date
+        description: The last gas day, e.g. 2026-12-07.
       - name: indicator
         type: varchar
         optional: true
+        description: >
+          What to read, e.g. Physical Flow, Nomination, Renomination, Allocation, GCV, Firm Technical, Firm Booked or
+          Firm Available. Without it, Physical Flow.
       - name: period_type
         type: varchar
         optional: true
+        description: "A row for each day or each hour: day or hour. Without it, day."
       - name: operator
         type: varchar
         optional: true
+        description: The key of the operator, e.g. DE-TSO-0001. Without it, all operators.
       - name: point
         type: varchar
         optional: true
+        description: The key of the point, e.g. ITP-00008. Without it, all points.
       - name: direction
         type: varchar
         optional: true
+        description: entry into or exit from the network of the operator. Without it, both.
 
   - name: entsog_interconnections
     kind: table
