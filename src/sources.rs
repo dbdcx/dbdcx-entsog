@@ -35,7 +35,7 @@ impl Source for OperationalData {
         ("generalRemarks", Type::Varchar),
         ("lastUpdateDateTime", Type::Varchar),
     ];
-    const RECORDS: &'static [&'static str] = &["operationalData"];
+    const RECORDS: &'static str = "operationalData";
 
     fn url(call: &Metadata) -> Result<Url, Error> {
         Ok(Url::new("https://transparency.entsog.eu/api/v1/operationalData.json")
@@ -90,7 +90,7 @@ impl Source for Interconnections {
         ("validto", Type::Varchar),
         ("isInvalid", Type::Bool),
     ];
-    const RECORDS: &'static [&'static str] = &["interconnections"];
+    const RECORDS: &'static str = "interconnections";
 
     fn url(_: &Metadata) -> Result<Url, Error> {
         Ok(Url::new("https://transparency.entsog.eu/api/v1/interconnections.json").with("limit", "-1"))
