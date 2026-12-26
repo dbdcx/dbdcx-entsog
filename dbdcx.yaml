@@ -15,9 +15,9 @@ functions:
     description: "ENTSOG gas flows and capacities by point."
     parameters:
       - name: start_date
-        type: varchar
+        type: date
       - name: end_date
-        type: varchar
+        type: date
       - name: indicator
         type: varchar
         optional: true

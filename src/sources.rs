@@ -1,11 +1,24 @@
 //! The functions: what they ask the source for, and their columns.
 
 use dbdcx::Error;
+use dbdcx::arrow_array::Array;
+use dbdcx::arrow_array::cast::AsArray;
+use dbdcx::arrow_array::types::Date64Type;
 use dbdcx::functions::Metadata;
 
 use crate::http::Url;
 use crate::json::Source;
 use crate::value::{Column, Type};
+
+/// A date as `YYYY-MM-DD`; None if it is NULL.
+fn date(call: &Metadata, position: usize) -> Result<Option<String>, Error> {
+    let argument = call.constant_argument(position)?;
+    if argument.is_null(0) {
+        return Ok(None);
+    }
+    let date = argument.as_primitive::<Date64Type>().value_as_date(0);
+    Ok(Some(date.ok_or("the date is out of range")?.to_string()))
+}
 
 /// ENTSOG gas flows and capacities by point
 pub struct OperationalData;
@@ -15,8 +28,8 @@ impl Source for OperationalData {
         ("id", Type::Varchar),
         ("indicator", Type::Varchar),
         ("periodType", Type::Varchar),
-        ("periodFrom", Type::Varchar),
-        ("periodTo", Type::Varchar),
+        ("periodFrom", Type::Timestamp),
+        ("periodTo", Type::Timestamp),
         ("operatorKey", Type::Varchar),
         ("operatorLabel", Type::Varchar),
         ("tsoEicCode", Type::Varchar),
@@ -33,7 +46,7 @@ impl Source for OperationalData {
         ("isCmpRelevant", Type::Bool),
         ("itemRemarks", Type::Varchar),
         ("generalRemarks", Type::Varchar),
-        ("lastUpdateDateTime", Type::Varchar),
+        ("lastUpdateDateTime", Type::Timestamp),
     ];
     const RECORDS: &'static str = "operationalData";
 
@@ -41,8 +54,8 @@ impl Source for OperationalData {
         Ok(Url::new("https://transparency.entsog.eu/api/v1/operationalData.json")
             .with("limit", "-1")
             .with("timezone", "CET")
-            .with("from", call.string_argument(0)?)
-            .with("to", call.string_argument(1)?)
+            .with("from", date(call, 0)?.ok_or("start_date must not be NULL")?)
+            .with("to", date(call, 1)?.ok_or("end_date must not be NULL")?)
             .with(
                 "indicator",
                 call.optional_string_argument(2)?

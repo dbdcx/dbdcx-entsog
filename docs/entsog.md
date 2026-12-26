@@ -30,8 +30,8 @@ SELECT * FROM entsog_operational_data('2026-12-01', '2026-12-01') LIMIT 10
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `start_date` | varchar | required | first gas day, e.g. 2026-12-01 |
-| `end_date` | varchar | required | last gas day, e.g. 2026-12-07 |
+| `start_date` | date | required | first gas day, e.g. 2026-12-01 |
+| `end_date` | date | required | last gas day, e.g. 2026-12-07 |
 | `indicator` | varchar | Physical Flow | what to read, e.g. Physical Flow, Nomination, Renomination, Allocation, GCV, Firm Technical, Firm Booked, Firm Available |
 | `period_type` | varchar | day | one row per gas day or per hour; one of day, hour |
 | `operator` | varchar |  | operator key, e.g. DE-TSO-0001 |
@@ -43,8 +43,8 @@ SELECT * FROM entsog_operational_data('2026-12-01', '2026-12-01') LIMIT 10
 | `id` | varchar | Record id. |
 | `indicator` | varchar | What the value measures, e.g. Physical Flow. |
 | `periodType` | varchar | Length of the period: day or hour. |
-| `periodFrom` | varchar | Start of the period, ISO 8601 with offset. A gas day starts at 06:00 CET. |
-| `periodTo` | varchar | End of the period, ISO 8601 with offset. |
+| `periodFrom` | timestamp with time zone | Start of the period. A gas day starts at 06:00 CET. |
+| `periodTo` | timestamp with time zone | End of the period. |
 | `operatorKey` | varchar | Key of the transmission system, storage or LNG operator that reports the value. |
 | `operatorLabel` | varchar | Name of the operator. |
 | `tsoEicCode` | varchar | Energy Identification Code (EIC) of the operator. |
@@ -61,7 +61,7 @@ SELECT * FROM entsog_operational_data('2026-12-01', '2026-12-01') LIMIT 10
 | `isCmpRelevant` | bool | Whether the EU congestion management procedures (CMP) apply to the point. |
 | `itemRemarks` | varchar | The operator's remarks on the point. |
 | `generalRemarks` | varchar | The operator's general remarks. |
-| `lastUpdateDateTime` | varchar | When the record was last updated, ISO 8601. |
+| `lastUpdateDateTime` | timestamp with time zone | When the record was last updated. |
 
 ### entsog_interconnections
 
